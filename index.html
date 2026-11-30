@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07110d">
+<title>X DAIRY MILK MD | Pairing</title>
+<script>
+/* WHITE-LABEL CONFIG: change branding here */
+const CONFIG={
+ apiBase:window.location.origin,
+ brand:{
+  name:"X DAIRY MILK MD", subtitle:"NEXT GENERATION WHATSAPP PLATFORM",
+  owner:"SOUVIK", ownerName:"SOUVIK",
+  channel:"https://whatsapp.com/channel/0029VbACusVEVccGvsd7eA3q",
+  banner:"",logo:"",background:"",
+  description:"Secure. Fast. Intelligent. WhatsApp Pairing."
+ },
+ theme:{primary:"#00e68a",secondary:"#00b86b"},
+ settings:{language:"en",defaultTheme:"dark",statsRefresh:30000,requestTimeout:20000,historyLimit:10,sound:true}
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--green:#00e68a;--bg:#07110d;--surface:#101d17;--surface2:#15271e;--text:#eafff2;--muted:#91a99a;--border:#234333;--shadow:0 15px 55px #0005}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:.25s}
+body.light{--bg:#f2f8f4;--surface:#fff;--surface2:#eaf4ed;--text:#12251a;--muted:#62786a;--border:#d4e6da;--shadow:0 15px 45px #183a2012}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background-image:linear-gradient(#00e68a09 1px,transparent 1px),linear-gradient(90deg,#00e68a09 1px,transparent 1px);background-size:40px 40px}
+body:after{content:"";position:fixed;width:400px;height:400px;border-radius:50%;background:#00e68a12;filter:blur(100px);top:-180px;left:30%;z-index:-1;pointer-events:none}
+button,input{font:inherit}button{cursor:pointer}a{color:var(--green);text-decoration:none}.container{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--green),#007c49);color:#03160d;font-weight:1000;font-size:19px;overflow:hidden;flex-shrink:0}.logo img{width:100%;height:100%;object-fit:cover}
+.brand-name{font-weight:900;letter-spacing:.5px}.brand-sub{font-size:9px;color:var(--muted);letter-spacing:1.4px;margin-top:3px}.nav-actions{display:flex;gap:8px}
+.icon-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);width:39px;height:39px;border-radius:11px}
+.hero{text-align:center;padding:75px 10px 45px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid var(--border);border-radius:50px;color:var(--green);font-size:11px;letter-spacing:1.5px;background:var(--surface)}
+.pulse{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green);animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(35px,7vw,67px);line-height:1.08;margin:25px 0 17px;font-weight:1000;letter-spacing:-2px}.gradient{background:linear-gradient(90deg,#00e68a,#a4ffd0);color:transparent;background-clip:text}
+.hero p{color:var(--muted);max-width:550px;margin:auto;line-height:1.8}.owner-line{margin-top:20px;font-size:12px;color:var(--muted)}.owner-line strong{color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:10px 0 38px}.stat{padding:19px;background:var(--surface);border:1px solid var(--border);border-radius:17px;box-shadow:var(--shadow)}
+.stat-label{font-size:11px;color:var(--muted)}.stat-value{font-size:25px;font-weight:900;margin-top:9px}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}.card{background:var(--surface);border:1px solid var(--border);border-radius:21px;padding:25px;box-shadow:var(--shadow)}
+.card-title{font-size:18px;font-weight:850}.card-desc{font-size:12px;color:var(--muted);margin:8px 0 22px;line-height:1.6}
+.label{display:block;font-size:12px;font-weight:700;margin-bottom:10px}.input{width:100%;padding:16px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;color:var(--text);outline:none}
+.input:focus{border-color:var(--green);box-shadow:0 0 0 3px #00e68a17}.hint{font-size:11px;color:var(--muted);margin-top:9px}
+.btn{border:0;border-radius:12px;padding:15px 18px;font-weight:850;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-primary{color:#04170e;background:linear-gradient(110deg,var(--green),#8affbf)}.btn-secondary{color:var(--text);background:var(--surface2);border:1px solid var(--border)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.full{width:100%;margin-top:17px}
+.result{display:none;margin-top:22px;border:1px solid #00e68a65;background:#00e68a0a;border-radius:15px;padding:18px;animation:appear .35s ease}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.result-code{font-size:clamp(25px,6vw,36px);font-weight:1000;letter-spacing:7px;text-align:center;color:var(--green);margin:17px 0;overflow-wrap:anywhere}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qr-area{display:none;text-align:center;margin-top:16px;background:#fff;border-radius:15px;padding:15px}
+#qrcode{display:flex;justify-content:center;align-items:center}#qrcode img,#qrcode canvas{max-width:100%;height:auto!important}.qr-note{font-size:10px;color:#4d6655;margin-top:10px}
+.side-status{display:flex;align-items:center;justify-content:space-between}.status-pill{padding:7px 11px;border-radius:30px;background:var(--surface2);font-size:10px;color:var(--muted)}.status-pill.online{color:var(--green);border:1px solid #00e68a50}
+.status-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);font-size:12px}.status-row:last-child{border:0}.status-row span:last-child{color:var(--muted)}
+.section{padding-top:65px}.section-heading{text-align:center;margin-bottom:27px}.section-heading h2{font-size:27px;font-weight:900}.section-heading p{color:var(--muted);font-size:12px;margin-top:8px}
+.history-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--border);font-size:12px}.history-item:last-child{border:0}.history-item small{display:block;color:var(--muted);margin-top:5px}.history-code{font-weight:850;color:var(--green);letter-spacing:2px}
+.empty{text-align:center;padding:25px;color:var(--muted);font-size:12px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.feature{padding:20px;border:1px solid var(--border);background:var(--surface);border-radius:16px}
+.feature-icon{font-size:24px}.feature h3{font-size:14px;margin:13px 0 7px}.feature p{font-size:11px;color:var(--muted);line-height:1.7}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:13px;margin-bottom:10px;overflow:hidden}.faq-question{width:100%;padding:17px;background:none;border:0;color:var(--text);text-align:left;font-weight:750;display:flex;justify-content:space-between;gap:10px}
+.faq-answer{display:none;padding:0 17px 17px;color:var(--muted);font-size:12px;line-height:1.8}.faq-item.open .faq-answer{display:block}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.doc{background:var(--surface);border:1px solid var(--border);padding:19px;border-radius:15px}.doc h3{font-size:13px;margin-bottom:10px}.doc code{display:block;background:var(--surface2);padding:11px;border-radius:8px;overflow-wrap:anywhere;color:var(--green);font-size:11px;margin-top:8px}
+footer{margin-top:70px;border-top:1px solid var(--border);padding:28px 10px;text-align:center;color:var(--muted);font-size:11px;line-height:2}footer strong{color:var(--green)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--green);color:#032013;padding:12px 19px;border-radius:10px;font-size:12px;font-weight:850;z-index:50;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.loading{display:inline-block;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.feature-grid{grid-template-columns:repeat(2,1fr)}.hero{padding-top:55px}.doc-grid{grid-template-columns:1fr}}
+@media(max-width:430px){.brand-sub{display:none}.card{padding:19px}.feature-grid{grid-template-columns:1fr}.hero h1{letter-spacing:-1px}}
+
+/* X DAIRY MILK compact music dock */
+.music-dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:40;
+ width:min(520px,calc(100% - 24px));display:flex;align-items:center;gap:11px;
+ padding:11px 13px;border:1px solid #00e68a66;border-radius:18px;
+ background:color-mix(in srgb,var(--surface) 92%,#001b10);backdrop-filter:blur(18px);
+ box-shadow:0 12px 40px #0009}
+.music-art{width:39px;height:39px;flex:0 0 39px;border-radius:12px;display:grid;place-items:center;
+ background:linear-gradient(135deg,#00e68a,#064d31);color:#03160d;font-size:18px}
+.music-meta{min-width:0;flex:1}.music-title{font-size:12px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-sub{font-size:10px;color:var(--muted);margin-top:3px}
+.music-controls{display:flex;align-items:center;gap:5px}.music-controls button{width:31px;height:31px;border-radius:9px;
+ border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:13px}
+.music-controls button.main{background:var(--green);color:#03160d;border:0;font-weight:900}
+.music-controls button.active{border-color:var(--green);color:var(--green)}
+.music-progress{position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:9px;background:var(--border);overflow:hidden}
+.music-progress span{display:block;width:0;height:100%;background:var(--green)}
+body{padding-bottom:86px}
+@media(max-width:430px){.music-dock{gap:7px;padding:9px}.music-controls{gap:3px}.music-controls button{width:28px;height:29px}}
+
+</style>
+</head>
+<body>
+<header><div class="container nav">
+ <div class="brand"><div class="logo" id="logo">X</div><div><div class="brand-name" id="brandName">X DAIRY MILK MD</div><div class="brand-sub">PAIRING PLATFORM</div></div></div>
+ <div class="nav-actions"><button class="icon-btn" id="langBtn" aria-label="Change language">বাংলা</button><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☀</button><button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♫</button></div>
+</div></header>
+<main class="container">
+<section class="hero"><div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">SYSTEM ONLINE • READY TO PAIR</span></div>
+<h1><span data-i18n="hero1">CONNECT YOUR</span><br><span class="gradient">WHATSAPP</span></h1><p id="description">Secure. Fast. Intelligent. WhatsApp Pairing.</p><div class="owner-line"><span data-i18n="managed">POWERED BY</span> <strong id="owner">SOUVIK</strong></div></section>
+<section class="stats">
+<div class="stat"><div class="stat-label" data-i18n="totalUsers">TOTAL USERS</div><div class="stat-value" id="totalUsers">—</div></div>
+<div class="stat"><div class="stat-label" data-i18n="sessions">ACTIVE SESSIONS</div><div class="stat-value" id="activeSessions">—</div></div>
+<div class="stat"><div class="stat-label" data-i18n="bots">ACTIVE BOTS</div><div class="stat-value" id="activeBots">—</div></div>
+<div class="stat"><div class="stat-label" data-i18n="paired">TOTAL PAIRED</div><div class="stat-value" id="totalPaired">—</div></div></section>
+<section class="layout">
+<div class="card"><div class="card-title" data-i18n="pairTitle">WHATSAPP PAIRING</div><div class="card-desc" data-i18n="pairDesc">Enter your WhatsApp number to generate your pairing code.</div>
+<form id="pairForm"><label class="label" for="number" data-i18n="numberLabel">WHATSAPP PHONE NUMBER</label><input class="input" id="number" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Example: 919876543210" maxlength="20" required><div class="hint" data-i18n="numberHint">Include country code. Enter 10–15 digits.</div><button class="btn btn-primary full" id="pairBtn" type="submit"><span data-i18n="generate">GENERATE PAIRING CODE →</span></button></form>
+<div class="result" id="result"><div style="text-align:center;font-size:11px;color:var(--green)" data-i18n="success">✓ PAIRING CODE GENERATED</div><div class="result-code" id="pairCode">XXXXXXXX</div>
+<div class="result-actions"><button class="btn btn-primary" id="copyBtn" data-i18n="copy">COPY CODE</button><button class="btn btn-secondary" id="qrBtn" data-i18n="showQR">SHOW QR</button></div>
+<div class="qr-area" id="qrArea"><div id="qrcode"></div><div class="qr-note" data-i18n="qrNote">This QR contains your pairing code as text. It is not the WhatsApp linking QR.</div></div><p class="hint" id="expiry" style="text-align:center"></p></div></div>
+<div class="card"><div class="side-status"><div class="card-title" data-i18n="systemStatus">SYSTEM STATUS</div><div class="status-pill" id="apiPill">CHECKING</div></div><div class="card-desc" data-i18n="liveMonitor">Live API and service monitoring</div>
+<div class="status-row"><strong data-i18n="apiServer">API SERVER</strong><span id="apiStatus">Checking...</span></div><div class="status-row"><strong data-i18n="sessionStatus">SESSION SERVICE</strong><span id="sessionStatus">Checking...</span></div><div class="status-row"><strong data-i18n="lastUpdate">LAST UPDATE</strong><span id="lastUpdate">—</span></div><div class="status-row"><strong data-i18n="dailyNew">DAILY NEW</strong><span id="dailyNew">—</span></div><div class="status-row"><strong data-i18n="connection">CONNECTION</strong><span id="connection">—</span></div><button class="btn btn-secondary full" id="refreshBtn" data-i18n="refresh">↻ REFRESH STATUS</button></div>
+</section>
+<section class="section"><div class="section-heading"><h2 data-i18n="historyTitle">RECENT PAIRING HISTORY</h2><p data-i18n="historyDesc">Your recent codes on this device</p></div><div class="card" id="history"><div class="empty">No pairing history yet.</div></div></section>
+<section class="section"><div class="section-heading"><h2 data-i18n="featuresTitle">PLATFORM FEATURES</h2><p data-i18n="featuresDesc">Built for a smooth pairing experience</p></div><div class="feature-grid">
+<div class="feature"><div class="feature-icon">⚡</div><h3>Fast Pairing</h3><p>Generate pairing codes through the connected API.</p></div><div class="feature"><div class="feature-icon">📡</div><h3>Live Monitoring</h3><p>Monitor API availability and session statistics.</p></div><div class="feature"><div class="feature-icon">🔐</div><h3>Secure Requests</h3><p>HTTPS communication and local-only history.</p></div><div class="feature"><div class="feature-icon">📱</div><h3>Mobile Friendly</h3><p>Responsive interface for phones, tablets and desktops.</p></div><div class="feature"><div class="feature-icon">🌐</div><h3>Multi Language</h3><p>Switch between English and Bengali.</p></div><div class="feature"><div class="feature-icon">🎨</div><h3>White Label</h3><p>Configure your own logo, colors and brand identity.</p></div>
+</div></section>
+<section class="section"><div class="section-heading"><h2 data-i18n="faqTitle">FAQ & HELP</h2><p data-i18n="faqDesc">Frequently asked questions</p></div><div id="faqs">
+<div class="faq-item"><button class="faq-question">How do I pair my WhatsApp? <span>＋</span></button><div class="faq-answer">Enter your phone number with its country code, generate a code, then use WhatsApp's Linked Devices → Link with phone number option and enter the code.</div></div>
+<div class="faq-item"><button class="faq-question">Why is the API offline? <span>＋</span></button><div class="faq-answer">The pairing API may be restarting, unavailable, or experiencing a network problem. Try refreshing the status.</div></div>
+<div class="faq-item"><button class="faq-question">Is this a WhatsApp QR? <span>＋</span></button><div class="faq-answer">No. The generated QR contains your pairing code as text. Use the pairing code in WhatsApp's Link with phone number flow.</div></div>
+<div class="faq-item"><button class="faq-question">Where is my history stored? <span>＋</span></button><div class="faq-answer">Recent pairing history is stored in this browser's local storage. It is not a server-side session history.</div></div>
+<div class="faq-item"><button class="faq-question">Does this website store my WhatsApp session? <span>＋</span></button><div class="faq-answer">No. Session management is handled by the pairing API and its backend, not by this frontend.</div></div>
+</div></section>
+<section class="section"><div class="section-heading"><h2 data-i18n="docsTitle">API DOCUMENTATION</h2><p data-i18n="docsDesc">Existing public API endpoints</p></div><div class="doc-grid">
+<div class="doc"><h3>01. Health Check</h3><code>GET /api/health</code><p class="hint">Checks service availability. Expected status: ok.</p></div>
+<div class="doc"><h3>02. Statistics</h3><code>GET /api/stats</code><p class="hint">Returns totalUsers, activeSessions, activeBots, totalPaired and dailyNew.</p></div>
+<div class="doc"><h3>03. Generate Pair Code</h3><code>POST /api/pair</code><p class="hint">JSON body: number and brand object containing name, banner, owner, ownerName and channel.</p></div>
+<div class="doc"><h3>04. Success Response</h3><code>{"code":"XXXXXXXX","number":"...","expiresIn":60}</code><p class="hint">The actual expiry value is provided by the API.</p></div>
+</div></section>
+<section class="section" style="text-align:center"><div class="card"><h2 data-i18n="community">JOIN OUR COMMUNITY</h2><p class="card-desc" data-i18n="communityDesc">Follow the official channel for updates and announcements.</p><a class="btn btn-primary" id="channelLink" href="#" target="_blank" rel="noopener">JOIN CHANNEL ↗</a></div></section>
+</main>
+<footer><strong id="footerBrand">X DAIRY MILK MD</strong><br><span data-i18n="footerText">Powered by a public pairing API.</span><br>© <span id="year"></span> • <span data-i18n="rights">All rights reserved.</span> • <a href="/admin">Admin Panel</a></footer>
+<div class="toast" id="toast"></div>
+
+<div class="music-dock" id="musicDock" aria-label="Website music player">
+ <div class="music-art">♫</div>
+ <div class="music-meta"><div class="music-title" id="musicTitle">Teri Yaadon Mein</div>
+ <div class="music-sub" id="musicState">X DAIRY MILK • MUSIC</div></div>
+ <div class="music-controls">
+  <button id="musicShuffle" title="Shuffle" aria-label="Shuffle">⤨</button>
+  <button id="musicPrev" title="Previous" aria-label="Previous">◀</button>
+  <button class="main" id="musicPlay" title="Play" aria-label="Play">▶</button>
+  <button id="musicNext" title="Next" aria-label="Next">▶|</button>
+  <button id="musicRepeat" title="Repeat" aria-label="Repeat">↻</button>
+ </div>
+ <div class="music-progress"><span id="musicProgress"></span></div>
+</div>
+<audio id="siteAudio" preload="metadata"></audio>
+
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id),API=CONFIG.apiBase.replace(/\/+$/,"");
+const T={
+en:{eyebrow:"SYSTEM ONLINE • READY TO PAIR",hero1:"CONNECT YOUR",managed:"POWERED BY",totalUsers:"TOTAL USERS",sessions:"ACTIVE SESSIONS",bots:"ACTIVE BOTS",paired:"TOTAL PAIRED",pairTitle:"WHATSAPP PAIRING",pairDesc:"Enter your WhatsApp number to generate your pairing code.",numberLabel:"WHATSAPP PHONE NUMBER",numberHint:"Include country code. Enter 10–15 digits.",generate:"GENERATE PAIRING CODE →",success:"✓ PAIRING CODE GENERATED",copy:"COPY CODE",showQR:"SHOW QR",qrNote:"This QR contains your pairing code as text. It is not the WhatsApp linking QR.",systemStatus:"SYSTEM STATUS",liveMonitor:"Live API and service monitoring",apiServer:"API SERVER",sessionStatus:"SESSION SERVICE",lastUpdate:"LAST UPDATE",dailyNew:"DAILY NEW",connection:"CONNECTION",refresh:"↻ REFRESH STATUS",historyTitle:"RECENT PAIRING HISTORY",historyDesc:"Your recent codes on this device",featuresTitle:"PLATFORM FEATURES",featuresDesc:"Built for a smooth pairing experience",faqTitle:"FAQ & HELP",faqDesc:"Frequently asked questions",docsTitle:"API DOCUMENTATION",docsDesc:"Existing public API endpoints",community:"JOIN OUR COMMUNITY",communityDesc:"Follow the official channel for updates and announcements.",footerText:"Powered by a public pairing API.",rights:"All rights reserved."},
+bn:{eyebrow:"সিস্টেম অনলাইন • পেয়ারিং প্রস্তুত",hero1:"আপনার",managed:"পরিচালনায়",totalUsers:"মোট ব্যবহারকারী",sessions:"সক্রিয় সেশন",bots:"সক্রিয় বট",paired:"মোট পেয়ারিং",pairTitle:"হোয়াটসঅ্যাপ পেয়ারিং",pairDesc:"পেয়ারিং কোড তৈরি করতে আপনার WhatsApp নম্বর দিন।",numberLabel:"হোয়াটসঅ্যাপ ফোন নম্বর",numberHint:"কান্ট্রি কোডসহ ১০–১৫টি সংখ্যা লিখুন।",generate:"পেয়ারিং কোড তৈরি করুন →",success:"✓ পেয়ারিং কোড তৈরি হয়েছে",copy:"কোড কপি",showQR:"QR দেখুন",qrNote:"এই QR-এ পেয়ারিং কোড লেখা আছে। এটি WhatsApp-এর আসল লিংকিং QR নয়।",systemStatus:"সিস্টেম স্ট্যাটাস",liveMonitor:"লাইভ API এবং সার্ভিস মনিটরিং",apiServer:"API সার্ভার",sessionStatus:"সেশন সার্ভিস",lastUpdate:"সর্বশেষ আপডেট",dailyNew:"আজকের নতুন",connection:"সংযোগ",refresh:"↻ স্ট্যাটাস রিফ্রেশ",historyTitle:"সাম্প্রতিক পেয়ারিং",historyDesc:"এই ডিভাইসে তৈরি করা সাম্প্রতিক কোড",featuresTitle:"প্ল্যাটফর্ম ফিচার",featuresDesc:"সহজ পেয়ারিং অভিজ্ঞতার জন্য তৈরি",faqTitle:"সাহায্য ও প্রশ্ন",faqDesc:"সাধারণ কিছু প্রশ্নের উত্তর",docsTitle:"API ডকুমেন্টেশন",docsDesc:"ব্যবহৃত পাবলিক API",community:"আমাদের কমিউনিটিতে যোগ দিন",communityDesc:"নতুন আপডেট পেতে অফিসিয়াল চ্যানেল অনুসরণ করুন।",footerText:"পাবলিক পেয়ারিং API দ্বারা পরিচালিত।",rights:"সর্বস্বত্ব সংরক্ষিত।"}};
+let lang=CONFIG.settings.language==="bn"?"bn":"en",sound=CONFIG.settings.sound,lastCode="";
+function toast(s){const e=$("toast");e.textContent=s;e.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.remove("show"),2600)}
+function beep(ok=true){if(!sound)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=new A(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?720:180;g.gain.setValueAtTime(.07,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.15);o.start();o.stop(c.currentTime+.15)}catch(e){}}
+function brand(){document.title=CONFIG.brand.name+" | Pairing";$("brandName").textContent=CONFIG.brand.name;$("footerBrand").textContent=CONFIG.brand.name;$("owner").textContent=CONFIG.brand.ownerName||CONFIG.brand.owner;$("description").textContent=CONFIG.brand.description;$("channelLink").href=CONFIG.brand.channel||"#";if(CONFIG.brand.logo){const i=new Image();i.src=CONFIG.brand.logo;i.alt=CONFIG.brand.name+" logo";i.onerror=()=>$("logo").textContent="X";$("logo").replaceChildren(i)}else $("logo").textContent=CONFIG.brand.name.slice(0,1).toUpperCase();if(CONFIG.theme.primary)document.documentElement.style.setProperty("--green",CONFIG.theme.primary);if(CONFIG.brand.background){document.body.style.backgroundImage=`linear-gradient(#07110de8,#07110de8),url("${CONFIG.brand.background}")`;document.body.style.backgroundSize="cover";document.body.style.backgroundAttachment="fixed"}}
+function translate(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(e=>{const k=e.dataset.i18n;if(T[lang][k])e.textContent=T[lang][k]});$("langBtn").textContent=lang==="en"?"বাংলা":"EN"}
+function theme(t){document.body.classList.toggle("light",t==="light");$("themeBtn").textContent=t==="light"?"☾":"☀";try{localStorage.setItem("pair-theme",t)}catch(e){}}
+$("themeBtn").onclick=()=>{theme(document.body.classList.contains("light")?"dark":"light");beep()};
+$("langBtn").onclick=()=>{lang=lang==="en"?"bn":"en";translate();beep()};
+$("soundBtn").onclick=()=>{sound=!sound;$("soundBtn").textContent=sound?"♫":"♪";toast(sound?"Sound enabled":"Sound disabled");beep()};
+async function api(path,opts={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),CONFIG.settings.requestTimeout);try{const r=await fetch(API+path,{...opts,signal:c.signal,headers:{Accept:"application/json",...(opts.body?{"Content-Type":"application/json"}:{}),...opts.headers}});let d;try{d=await r.json()}catch(e){throw Error("Invalid JSON response from API")};if(!r.ok)throw Error(d.error||d.message||"Request failed ("+r.status+")");return d}finally{clearTimeout(t)}}
+function stat(id,v){$(id).textContent=Number.isFinite(Number(v))?Number(v).toLocaleString():"—"}
+async function refresh(){ $("apiStatus").textContent="Checking...";try{const h=await api("/api/health");if(h.status!=="ok")throw Error("Health check failed");$("apiStatus").textContent="Online";$("apiPill").textContent="● ONLINE";$("apiPill").classList.add("online");$("connection").textContent="Connected";const s=await api("/api/stats");stat("totalUsers",s.totalUsers);stat("activeSessions",s.activeSessions);stat("activeBots",s.activeBots);stat("totalPaired",s.totalPaired);stat("dailyNew",s.dailyNew);$("sessionStatus").textContent=Number(s.activeSessions)>0?"Active":"No active sessions"}catch(e){$("apiStatus").textContent="Offline";$("apiPill").textContent="● OFFLINE";$("apiPill").classList.remove("online");$("connection").textContent="Disconnected";$("sessionStatus").textContent="Unavailable";console.warn(e.message)}$("lastUpdate").textContent=new Date().toLocaleTimeString()}
+$("refreshBtn").onclick=()=>{refresh();beep()};
+function history(){try{const x=JSON.parse(localStorage.getItem("pair-history")||"[]");return Array.isArray(x)?x:[]}catch(e){return[]}}
+function save(item){const h=history();h.unshift(item);try{localStorage.setItem("pair-history",JSON.stringify(h.slice(0,CONFIG.settings.historyLimit)))}catch(e){}renderHistory()}
+function renderHistory(){const el=$("history");el.replaceChildren();const h=history();if(!h.length){el.innerHTML='<div class="empty">No pairing history yet.</div>';return}h.forEach(x=>{const row=document.createElement("div");row.className="history-item";const left=document.createElement("div"),n=document.createElement("strong"),d=document.createElement("small"),c=document.createElement("span");n.textContent="+"+x.number;d.textContent=new Date(x.time).toLocaleString();c.className="history-code";c.textContent=x.code;left.append(n,d);row.append(left,c);el.append(row)})}
+function qr(code){$("qrcode").replaceChildren();$("qrArea").style.display="block";if(typeof QRCode==="undefined"){$("qrcode").textContent="QR library unavailable";return}new QRCode($("qrcode"),{text:code,width:190,height:190,colorDark:"#06150c",colorLight:"#fff",correctLevel:QRCode.CorrectLevel.M})}
+$("qrBtn").onclick=()=>{if(!lastCode)return;if($("qrArea").style.display==="block"){$("qrArea").style.display="none";$("qrcode").replaceChildren()}else qr(lastCode);beep()};
+$("copyBtn").onclick=async()=>{if(!lastCode)return;try{await navigator.clipboard.writeText(lastCode);toast("Pairing code copied!")}catch(e){const a=document.createElement("textarea");a.value=lastCode;document.body.append(a);a.select();try{document.execCommand("copy");toast("Pairing code copied!")}catch(x){toast("Copy failed. Select the code manually.")}a.remove()}beep()};
+$("pairForm").onsubmit=async e=>{e.preventDefault();const number=$("number").value.replace(/\D/g,"");if(!/^\d{10,15}$/.test(number)){toast("Enter a valid 10–15 digit phone number.");beep(false);return}const b=$("pairBtn");b.disabled=true;b.textContent="Connecting...";$("result").style.display="none";lastCode="";try{const d=await api("/api/pair",{method:"POST",body:JSON.stringify({number,brand:{name:CONFIG.brand.name,banner:CONFIG.brand.banner,owner:CONFIG.brand.owner,ownerName:CONFIG.brand.ownerName,channel:CONFIG.brand.channel}})});if(!d.code||!/^[A-Za-z0-9]{8}$/.test(String(d.code)))throw Error("API did not return a valid 8-character pairing code");lastCode=String(d.code).toUpperCase();$("pairCode").textContent=lastCode;$("expiry").textContent=d.expiresIn?"Code expiry: "+d.expiresIn+" seconds":"";$("result").style.display="block";save({number:d.number||number,code:lastCode,time:Date.now()});toast("Pairing code generated successfully!");beep()}catch(err){toast(err.name==="AbortError"?"Request timed out. Please try again.":err.message);beep(false);console.error(err)}finally{b.disabled=false;b.innerHTML='<span data-i18n="generate">'+T[lang].generate+"</span>"}};
+document.querySelectorAll(".faq-question").forEach(b=>b.onclick=()=>{const item=b.parentElement;item.classList.toggle("open");b.querySelector("span").textContent=item.classList.contains("open")?"−":"＋"});
+function init(){brand();translate();renderHistory();$("year").textContent=new Date().getFullYear();let saved;try{saved=localStorage.getItem("pair-theme")}catch(e){}theme(saved||CONFIG.settings.defaultTheme);refresh();setInterval(refresh,CONFIG.settings.statsRefresh)}
+init();
+})();
+</script>
+
+<!-- XDM MUSIC PLAYER SCRIPT -->
+<script>
+(() => {
+  const audio = document.getElementById('siteAudio');
+  const playBtn = document.getElementById('musicPlay');
+  const prevBtn = document.getElementById('musicPrev');
+  const nextBtn = document.getElementById('musicNext');
+  const shuffleBtn = document.getElementById('musicShuffle');
+  const repeatBtn = document.getElementById('musicRepeat');
+  const title = document.getElementById('musicTitle');
+  const state = document.getElementById('musicState');
+  const progress = document.getElementById('musicProgress');
+  if (!audio || !playBtn || !title || !progress) return;
+
+  const tracks = [
+    { name: 'Teri Yaadon Mein', src: 'assets/teri-yaadon-mein.mp3' },
+    { name: 'Jahaan Tum Ho', src: 'assets/jahaan-tum-ho.mp3' },
+    { name: 'Jo Tere Sang', src: 'assets/jo-tere-sang.mp3' },
+    { name: 'Maand', src: 'assets/maand.mp3' },
+    { name: 'Chaahat', src: 'assets/chaahat.mp3' }
+  ];
+  let current = 0, shuffle = false, repeat = false;
+
+  function loadTrack(index, autoplay) {
+    current = (index + tracks.length) % tracks.length;
+    audio.src = tracks[current].src;
+    title.textContent = tracks[current].name;
+    state.textContent = 'X DAIRY MILK • MUSIC';
+    if (autoplay) audio.play().catch(() => {
+      state.textContent = 'TAP PLAY TO START MUSIC';
+      playBtn.textContent = '▶';
+    });
+  }
+  function play() {
+    if (!audio.src) loadTrack(current, false);
+    audio.play().then(() => {
+      playBtn.textContent = 'Ⅱ';
+      state.textContent = 'NOW PLAYING';
+    }).catch(() => {
+      state.textContent = 'TAP PLAY TO START MUSIC';
+    });
+  }
+  function pause() {
+    audio.pause();
+    playBtn.textContent = '▶';
+    state.textContent = 'PAUSED';
+  }
+  function next() {
+    let n = current + 1;
+    if (shuffle && tracks.length > 1) {
+      do { n = Math.floor(Math.random() * tracks.length); } while (n === current);
+    }
+    loadTrack(n, true);
+  }
+  playBtn.addEventListener('click', () => audio.paused ? play() : pause());
+  prevBtn?.addEventListener('click', () => loadTrack(current - 1, true));
+  nextBtn?.addEventListener('click', next);
+  shuffleBtn?.addEventListener('click', () => {
+    shuffle = !shuffle;
+    shuffleBtn.classList.toggle('active', shuffle);
+    state.textContent = shuffle ? 'SHUFFLE ON' : 'SHUFFLE OFF';
+  });
+  repeatBtn?.addEventListener('click', () => {
+    repeat = !repeat;
+    audio.loop = repeat;
+    repeatBtn.classList.toggle('active', repeat);
+    state.textContent = repeat ? 'REPEAT ON' : 'REPEAT OFF';
+  });
+  audio.addEventListener('play', () => { playBtn.textContent = 'Ⅱ'; });
+  audio.addEventListener('pause', () => { playBtn.textContent = '▶'; });
+  audio.addEventListener('timeupdate', () => {
+    if (audio.duration) progress.style.width = (audio.currentTime / audio.duration * 100) + '%';
+  });
+  audio.addEventListener('ended', () => {
+    if (!repeat) next();
+  });
+  audio.addEventListener('error', () => {
+    state.textContent = 'AUDIO FILE NOT FOUND';
+  });
+
+  // Browsers commonly block sound autoplay; start on the first user interaction.
+  loadTrack(0, false);
+  const startOnFirstTap = () => {
+    if (audio.paused) play();
+    document.removeEventListener('pointerdown', startOnFirstTap);
+    document.removeEventListener('keydown', startOnFirstTap);
+  };
+  document.addEventListener('pointerdown', startOnFirstTap, { once: true });
+  document.addEventListener('keydown', startOnFirstTap, { once: true });
+})();
+</script>
+<!-- /XDM MUSIC PLAYER SCRIPT -->
+
+</body></html>

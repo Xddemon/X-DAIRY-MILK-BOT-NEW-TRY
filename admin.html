@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X DAIRY MILK MD | Admin Control</title>
+<style>
+:root{--green:#00e68a;--bg:#07110d;--surface:#101d17;--surface2:#15271e;--text:#eafff2;--muted:#91a99a;--border:#234333;--danger:#ff5c5c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:20px}
+.container{max-width:1050px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.brand{font-weight:900;font-size:20px;color:var(--green)}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer;font-size:13px}
+.btn-primary{background:var(--green);color:#03160d}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-danger{background:#ff5c5c22;color:var(--danger);border:1px solid #ff5c5c55;padding:7px 11px;font-size:11px}
+.login-box{max-width:400px;margin:80px auto;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;text-align:center}
+.login-box h2{margin-bottom:8px}
+.login-box p{color:var(--muted);font-size:12px;margin-bottom:18px}
+input{width:100%;padding:14px;border-radius:11px;border:1px solid var(--border);background:var(--surface2);color:var(--text);margin-bottom:14px;outline:none}
+input:focus{border-color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}
+.stat-label{font-size:11px;color:var(--muted)}
+.stat-value{font-size:26px;font-weight:900;margin-top:6px;color:var(--green)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:20px;overflow-x:auto}
+.card h3{margin-bottom:14px;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+th,td{padding:12px 10px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-size:11px;text-transform:uppercase}
+.badge{padding:4px 9px;border-radius:20px;font-size:11px;background:#00e68a1a;color:var(--green);border:1px solid #00e68a44}
+.empty{color:var(--muted);font-size:13px;padding:12px 0}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="brand">X DAIRY MILK MD • ADMIN</div>
+      <div style="font-size:11px;color:var(--muted)">Owner Control Panel • SOUVIK</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <a href="/" class="btn btn-secondary" style="text-decoration:none">← Main Site</a>
+      <button class="btn btn-primary" id="refreshBtn" style="display:none">↻ Refresh</button>
+      <button class="btn btn-secondary" id="logoutBtn" style="display:none">Logout</button>
+    </div>
+  </header>
+
+  <div class="login-box" id="loginView">
+    <h2>Admin Login</h2>
+    <p>Enter your Admin Password to view live users, sessions & pairing logs.</p>
+    <input type="password" id="adminKey" placeholder="Admin Password">
+    <button class="btn btn-primary" style="width:100%" id="loginBtn">UNLOCK ADMIN PANEL</button>
+    <div id="loginErr" style="color:var(--danger);font-size:12px;margin-top:12px"></div>
+  </div>
+
+  <div id="dashboardView" style="display:none">
+    <div class="stats">
+      <div class="stat"><div class="stat-label">TOTAL REQUESTS</div><div class="stat-value" id="stUsers">0</div></div>
+      <div class="stat"><div class="stat-label">ACTIVE SESSIONS</div><div class="stat-value" id="stActive">0</div></div>
+      <div class="stat"><div class="stat-label">TOTAL PAIRED</div><div class="stat-value" id="stPaired">0</div></div>
+      <div class="stat"><div class="stat-label">TODAY NEW</div><div class="stat-value" id="stDaily">0</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Active WhatsApp Sessions</h3>
+      <div id="sessionsWrap"></div>
+    </div>
+
+    <div class="card">
+      <h3>Recent Pairing Logs</h3>
+      <div id="logsWrap"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let key = sessionStorage.getItem('xdm_admin_key') || '';
+
+async function loadAdmin() {
+  if (!key) return;
+  try {
+    const res = await fetch('/api/admin/overview', { headers: { 'x-admin-key': key } });
+    if (!res.ok) throw new Error('Wrong password');
+    const data = await res.json();
+    sessionStorage.setItem('xdm_admin_key', key);
+    $('loginView').style.display = 'none';
+    $('dashboardView').style.display = 'block';
+    $('refreshBtn').style.display = 'inline-block';
+    $('logoutBtn').style.display = 'inline-block';
+
+    $('stUsers').textContent = data.stats.totalUsers;
+    $('stActive').textContent = data.stats.activeSessions;
+    $('stPaired').textContent = data.stats.totalPaired;
+    $('stDaily').textContent = data.stats.dailyNew;
+
+    if (!data.sessions.length) {
+      $('sessionsWrap').innerHTML = '<div class="empty">No active WhatsApp sessions right now.</div>';
+    } else {
+      $('sessionsWrap').innerHTML = `<table><thead><tr><th>Phone Number</th><th>Status</th><th>Connected At</th><th>Action</th></tr></thead><tbody>${
+        data.sessions.map(s => `<tr><td>+${s.number}</td><td><span class="badge">${s.status}</span></td><td>${new Date(s.connectedAt).toLocaleString()}</td><td><button class="btn btn-danger" onclick="removeSession('${s.number}')">Disconnect</button></td></tr>`).join('')
+      }</tbody></table>`;
+    }
+
+    if (!data.logs.length) {
+      $('logsWrap').innerHTML = '<div class="empty">No pairing logs yet.</div>';
+    } else {
+      $('logsWrap').innerHTML = `<table><thead><tr><th>Phone Number</th><th>Code / Event</th><th>Status</th><th>Time</th></tr></thead><tbody>${
+        data.logs.map(l => `<tr><td>+${l.number}</td><td><strong>${l.code}</strong></td><td>${l.status}</td><td>${new Date(l.time).toLocaleString()}</td></tr>`).join('')
+      }</tbody></table>`;
+    }
+  } catch (e) {
+    $('loginErr').textContent = 'Invalid Admin Password!';
+    sessionStorage.removeItem('xdm_admin_key');
+  }
+}
+
+async function removeSession(num) {
+  if (!confirm('Disconnect +' + num + '?')) return;
+  await fetch('/api/admin/session/' + num, { method: 'DELETE', headers: { 'x-admin-key': key } });
+  loadAdmin();
+}
+
+$('loginBtn').onclick = () => {
+  key = $('adminKey').value.trim();
+  $('loginErr').textContent = '';
+  loadAdmin();
+};
+$('refreshBtn').onclick = loadAdmin;
+$('logoutBtn').onclick = () => {
+  sessionStorage.removeItem('xdm_admin_key');
+  location.reload();
+};
+
+if (key) loadAdmin();
+</script>
+</body>
+</html>

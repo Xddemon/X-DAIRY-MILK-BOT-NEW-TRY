@@ -1,0 +1,29 @@
+X DAIRY MILK MD - COMPLETE DEPLOYMENT PACKAGE (NO RAILWAY NEEDED)
+==================================================================
+
+এই প্যাকেজে তোমার পুরো ওয়েবসাইট, ৫টি মিউজিক ফাইল, WhatsApp পেয়ারিং ব্যাকএন্ড এবং Admin Control প্যানেল একসাথে রেডি করে দেওয়া হয়েছে।
+
+ফাইলগুলোর তালিকা:
+1. package.json        -> সার্ভারের প্রয়োজনীয় লাইব্রেরি লিস্ট
+2. server.js           -> আসল WhatsApp Pairing সার্ভার ও Admin API
+3. public/index.html   -> তোমার মূল ওয়েবসাইট (মিউজিক প্লেয়ারসহ)
+4. public/admin.html   -> তোমার গোপন Admin Control প্যানেল (/admin)
+5. public/assets/      -> তোমার ৫টি MP3 গান
+
+কীভাবে ফ্রিতে Render.com-এ লাইভ করবে (সবচেয়ে সহজ উপায়):
+------------------------------------------------------------------
+ধাপ ১: এই ZIP ফাইলটি আনজিপ (Extract) করো।
+ধাপ ২: GitHub-এ গিয়ে একটি নতুন Repository (যেমন: x-dairy-milk-pair) খোলো এবং ভেতরের সব ফাইল ও ফোল্ডার (package.json, server.js, public ফোল্ডার) আপলোড করো।
+ধাপ ৩: Render.com-এ গিয়ে ফ্রি অ্যাকাউন্ট খোলো -> "New +" বাটনে ক্লিক করে "Web Service" বেছে নাও।
+ধাপ ৪: তোমার GitHub Repository সিলেক্ট করো এবং নিচের সেটিংস দাও:
+   - Runtime: Node
+   - Build Command: npm install
+   - Start Command: npm start
+ধাপ ৫: নিচে "Environment Variables"-এ গিয়ে একটি নতুন ভ্যারিয়েবল যোগ করো:
+   - Key: ADMIN_PASSWORD
+   - Value: তোমার পছন্দমতো শক্তিশালী পাসওয়ার্ড (ডিফল্ট পাসওয়ার্ড: SOUVIK123)
+ধাপ ৬: "Create Web Service" চাপো। ২-৩ মিনিটের মধ্যে Render তোমাকে একটি লাইভ লিংক দেবে!
+
+কীভাবে ব্যবহার করবে:
+- সাধারণ ইউজারদের জন্য লিংক: https://your-site.onrender.com
+- তোমার Admin Panel লিংক: https://your-site.onrender.com/admin
